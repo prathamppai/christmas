@@ -1,111 +1,329 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --teal: #004d40;
+  --ivory: #fbf8f1;
+  --bone: #e6e0d2;
+  --gold: #c9a96e;
+  --display: 'Instrument Serif', 'Times New Roman', serif;
+  --text: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: dark;
+  background: var(--teal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html,
+body {
+  background: var(--teal);
+  color: var(--bone);
 }
 
 body {
-  margin: 0;
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* ---------- Scene: tall scroll track with a sticky stage ---------- */
+
+.scene {
+  --p: 0;
+  position: relative;
+  height: 460vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 4vw, 72px);
+  padding: 0 clamp(28px, 6vw, 112px);
+  overflow: hidden;
+}
+
+/* ---------- Left: greeting ---------- */
+
+.copy {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  animation: intro 1.4s ease both;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(60px, min(7.2vw, 14vh), 152px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: var(--ivory);
+}
+
+.title span {
+  display: block;
+}
+
+.title em {
+  font-style: italic;
+}
+
+.from {
+  margin-top: clamp(14px, 2.4vh, 28px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+}
+
+.rule {
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+  margin: clamp(16px, 3vh, 30px) 0 clamp(14px, 2.6vh, 26px);
+}
+
+.message p {
+  font-size: clamp(16px, min(1.32vw, 2.25vh), 20px);
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--bone);
+  max-width: 36em;
+  margin-bottom: 0.9em;
+}
+
+.message .closing {
+  margin-top: 1.1em;
+  margin-bottom: 0.2em;
+  font-style: italic;
+}
+
+.signature {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.6vh, 30px);
+  color: var(--ivory);
+}
+
+/* Each element fades and rises as --p passes its own --d threshold. */
+.reveal {
+  --o: clamp(0, calc((var(--p) - var(--d, 0)) * 7), 1);
+  opacity: var(--o);
+  transform: translateY(calc((1 - var(--o)) * 16px));
+}
+
+/* ---------- Right: tree ---------- */
+
+.tree {
+  position: relative;
+  height: 100%;
+}
+
+.tree-stage {
+  position: absolute;
+  inset: 6svh 0;
+}
+
+.tree-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: fade-in 1.6s ease both;
+}
+
+.tree-empty {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  pointer-events: none;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  border-top-color: var(--gold);
+  animation: spin 2.8s linear infinite;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.tree-empty p {
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: rgba(251, 248, 241, 0.62);
+}
+
+/* Mobile chapters are hidden on desktop. */
+.chapters {
+  display: none;
+}
+
+/* ---------- Mobile: tree on top, chapters underneath ---------- */
+
+@media (max-width: 899px) {
+  .scene {
+    height: 400vh;
+  }
+
+  .stage {
+    display: block;
+    padding: 0;
+  }
+
+  .tree {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60svh;
+  }
+
+  .tree-stage {
+    inset: 3svh 0 0 0;
+  }
+
+  .copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44svh;
+    max-width: none;
+  }
+
+  .copy::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16svh;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 77, 64, 0) 0%,
+      var(--teal) 30%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .greeting-desktop {
+    display: none;
+  }
+
+  .chapters {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    bottom: 5svh;
+  }
+
+  .chapter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s ease;
+    pointer-events: none;
+  }
+
+  .chapter.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .chapter .title {
+    font-size: clamp(52px, 15vw, 76px);
+  }
+
+  .chapter .from {
+    margin-top: 14px;
+    font-size: 0.7rem;
+  }
+
+  .chapter p {
+    font-size: 16.5px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--bone);
+    margin-bottom: 0.8em;
+  }
+
+  .chapter .closing {
+    font-style: italic;
+    margin-top: 0.6em;
+    margin-bottom: 0.2em;
+  }
+
+  .chapter .signature {
+    font-size: 24px;
+    color: var(--ivory);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+/* ---------- Motion ---------- */
+
+@keyframes intro {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-p {
-  margin: 0;
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    --o: 1;
+  }
+
+  .copy,
+  .tree-canvas,
+  .chapter {
+    animation: none;
+    transition: none;
+  }
+
+  .ring {
+    animation-duration: 8s;
+  }
 }

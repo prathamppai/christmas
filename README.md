@@ -1,16 +1,36 @@
-# React + Vite
+# Christmas · Bablade Studios
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A scroll-driven Christmas greeting. The greeting sits on the left, and a tree
+turns on the right as you scroll through a 300-frame sequence.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Adding the tree frames
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Put the frames in `public/frames/`, named sequentially:
 
-## Expanding the ESLint configuration
+```
+public/frames/001.png
+public/frames/002.png
+…
+public/frames/300.png
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+No code changes are needed. The site loads frames in the background, skips any
+that are missing, and always draws the nearest frame that has loaded.
+
+If you ever use a different number of frames, change `FRAME_COUNT` in
+`src/lib/frameLoader.js`.
+
+## Structure
+
+- `src/App.jsx`: scroll progress and the sticky scene
+- `src/components/TreeSequence.jsx`: canvas renderer for the frame sequence
+- `src/components/Greeting.jsx`: the message (desktop and mobile layouts)
+- `src/lib/frameLoader.js`: frame preloading and fallback logic
+- `src/index.css`: styles and responsive layout

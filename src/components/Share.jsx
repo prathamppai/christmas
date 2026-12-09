@@ -26,6 +26,18 @@ export default function Share() {
     }
   }
 
+  // Instagram has no web share link, so copy the greeting link and open
+  // Instagram for the visitor to paste it into a story or message.
+  const shareToInstagram = async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      setNotice('Link copied. Paste it into your Instagram story or message.')
+    } catch {
+      setNotice('Copy the link from the address bar, then paste it on Instagram.')
+    }
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer')
+  }
+
   const links = [
     {
       label: 'WhatsApp',
@@ -57,6 +69,9 @@ export default function Share() {
         )}
         <button type="button" className="btn" onClick={copyLink}>
           Copy link
+        </button>
+        <button type="button" className="btn" onClick={shareToInstagram}>
+          Instagram
         </button>
         {links.map((link) => (
           <a

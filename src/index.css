@@ -33,7 +33,6 @@ body {
 /* ---------- Scene: tall scroll track with a sticky stage ---------- */
 
 .scene {
-  --p: 0;
   position: relative;
   height: 460vh;
 }
@@ -51,7 +50,7 @@ body {
   overflow: hidden;
 }
 
-/* ---------- Left: greeting ---------- */
+/* ---------- Left: title shown while the tree turns ---------- */
 
 .copy {
   position: relative;
@@ -76,50 +75,6 @@ body {
 
 .title em {
   font-style: italic;
-}
-
-.from {
-  margin-top: clamp(14px, 2.4vh, 28px);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  color: var(--gold);
-}
-
-.rule {
-  width: 56px;
-  height: 1px;
-  background: var(--gold);
-  margin: clamp(16px, 3vh, 30px) 0 clamp(14px, 2.6vh, 26px);
-}
-
-.message p {
-  font-size: clamp(16px, min(1.32vw, 2.25vh), 20px);
-  font-weight: 500;
-  line-height: 1.62;
-  color: var(--bone);
-  max-width: 36em;
-  margin-bottom: 0.9em;
-}
-
-.message .closing {
-  margin-top: 1.1em;
-  margin-bottom: 0.2em;
-  font-style: italic;
-}
-
-.signature {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(22px, 2.6vh, 30px);
-  color: var(--ivory);
-}
-
-/* Each element fades and rises as --p passes its own --d threshold. */
-.reveal {
-  --o: clamp(0, calc((var(--p) - var(--d, 0)) * 7), 1);
-  opacity: var(--o);
-  transform: translateY(calc((1 - var(--o)) * 16px));
 }
 
 /* ---------- Right: tree ---------- */
@@ -171,12 +126,141 @@ body {
   color: rgba(251, 248, 241, 0.62);
 }
 
-/* Mobile chapters are hidden on desktop. */
-.chapters {
-  display: none;
+/* ---------- Shared small type ---------- */
+
+.from {
+  font-family: var(--text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--gold);
 }
 
-/* ---------- Mobile: tree on top, chapters underneath ---------- */
+.rule {
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px 0 32px;
+}
+
+/* ---------- Thank-you letter (after the tree animation) ---------- */
+
+.letter {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(96px, 16vh, 180px) clamp(24px, 6vw, 96px) 0;
+}
+
+.letter p {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s ease;
+  transition-delay: calc(var(--i, 0) * 0.35s);
+}
+
+.letter.is-in p,
+.letter.is-in .rule {
+  opacity: 1;
+  transform: none;
+}
+
+.letter .rule {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s ease;
+  transition-delay: calc(var(--i, 0) * 0.35s);
+}
+
+.message p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--bone);
+  margin-bottom: 1em;
+}
+
+.message .closing {
+  margin-top: 1.2em;
+  margin-bottom: 0.2em;
+  font-style: italic;
+}
+
+.signature {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vh, 30px);
+  color: var(--ivory);
+}
+
+/* ---------- Share ---------- */
+
+.share {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(64px, 10vh, 110px) clamp(24px, 6vw, 96px) clamp(120px, 18vh, 200px);
+}
+
+.share .from {
+  padding-top: 40px;
+  border-top: 1px solid rgba(201, 169, 110, 0.25);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border: 1px solid rgba(251, 248, 241, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ivory);
+  font-family: var(--text);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--teal);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--bone);
+  border-color: var(--bone);
+}
+
+.share-notice {
+  min-height: 1.4em;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+/* ---------- Mobile: tree on top, title underneath ---------- */
 
 @media (max-width: 899px) {
   .scene {
@@ -193,7 +277,7 @@ body {
     top: 0;
     left: 0;
     right: 0;
-    height: 60svh;
+    height: 64svh;
   }
 
   .tree-stage {
@@ -204,84 +288,17 @@ body {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 44svh;
+    bottom: 6svh;
+    padding: 0 24px;
     max-width: none;
   }
 
-  .copy::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -16svh;
-    bottom: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 77, 64, 0) 0%,
-      var(--teal) 30%
-    );
-    pointer-events: none;
-    z-index: -1;
+  .title {
+    font-size: clamp(56px, 16vw, 84px);
   }
 
-  .greeting-desktop {
-    display: none;
-  }
-
-  .chapters {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 24px;
-    right: 24px;
-    bottom: 5svh;
-  }
-
-  .chapter {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.9s ease,
-      transform 0.9s ease;
-    pointer-events: none;
-  }
-
-  .chapter.is-active {
-    opacity: 1;
-    transform: none;
-  }
-
-  .chapter .title {
-    font-size: clamp(52px, 15vw, 76px);
-  }
-
-  .chapter .from {
-    margin-top: 14px;
-    font-size: 0.7rem;
-  }
-
-  .chapter p {
-    font-size: 16.5px;
-    line-height: 1.6;
-    font-weight: 500;
-    color: var(--bone);
-    margin-bottom: 0.8em;
-  }
-
-  .chapter .closing {
-    font-style: italic;
-    margin-top: 0.6em;
-    margin-bottom: 0.2em;
-  }
-
-  .chapter .signature {
-    font-size: 24px;
-    color: var(--ivory);
+  .letter {
+    padding-top: 80px;
   }
 }
 
@@ -314,14 +331,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    --o: 1;
+  .copy,
+  .tree-canvas {
+    animation: none;
   }
 
-  .copy,
-  .tree-canvas,
-  .chapter {
-    animation: none;
+  .letter p,
+  .letter .rule {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 
